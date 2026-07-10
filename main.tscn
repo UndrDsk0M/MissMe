@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://b7tgxwtq84y2h"]
+
+[ext_resource type="Texture2D" uid="uid://ctxlr7o67mxtd" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://divvw8uq626ct" path="res://heart_pink.png" id="2_0xm2m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+bg_color = Color(0.101960786, 0.101960786, 0.12156863, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_h2yge"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1bvp3"]
+content_margin_bottom = 20.0
+
+[sub_resource type="Theme" id="Theme_lquwl"]
+Label/colors/font_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+Label/font_sizes/font_size = 48
+Label/fonts/font = SubResource("FontVariation_h2yge")
+Label/styles/normal = SubResource("StyleBoxEmpty_1bvp3")
+
+[sub_resource type="Theme" id="Theme_7mycd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_272bh"]
+content_margin_top = 25.0
+
+[sub_resource type="Theme" id="Theme_5vw27"]
+Label/font_sizes/font_size = 64
+Label/styles/normal = SubResource("StyleBoxEmpty_272bh")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kek77"]
+content_margin_left = 25.0
+content_margin_top = 45.0
+
+[sub_resource type="Theme" id="Theme_4c57u"]
+Label/colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+Label/font_sizes/font_size = 48
+Label/styles/normal = SubResource("StyleBoxEmpty_kek77")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_efxa6"]
+content_margin_top = 50.0
+content_margin_bottom = 100.0
+
+[sub_resource type="Theme" id="Theme_dg77c"]
+Label/colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+Label/font_sizes/font_size = 32
+Label/styles/normal = SubResource("StyleBoxEmpty_efxa6")
+
+[sub_resource type="Theme" id="Theme_kek77"]
+Button/styles/normal = null
+
+[sub_resource type="Animation" id="Animation_0xm2m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Heart:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_h2yge"]
+resource_name = "heart_clicked"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Heart:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1bvp3"]
+_data = {
+&"RESET": SubResource("Animation_0xm2m"),
+&"heart_clicked": SubResource("Animation_h2yge")
+}
+
+[sub_resource type="Theme" id="Theme_h2yge"]
+Label/colors/font_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+Label/font_sizes/font_size = 32
+
+[sub_resource type="Theme" id="Theme_0xm2m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+content_margin_right = 80.0
+bg_color = Color(0.83137256, 0.3254902, 0.49411765, 0.13333334)
+border_width_left = 2
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.83137256, 0.3254902, 0.49411765, 0.4)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 10
+
+[sub_resource type="Theme" id="Theme_1bvp3"]
+Label/colors/font_color = Color(0.92941177, 0.5764706, 0.69411767, 1)
+Label/font_sizes/font_size = 64
+Label/styles/normal = SubResource("StyleBoxFlat_h2yge")
+
+[sub_resource type="Theme" id="Theme_272bh"]
+Label/colors/font_color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+Label/font_sizes/font_size = 48
+
+[node name="main" type="Control" unique_id=1703486174]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1481036835]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0xm2m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=989515820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 157.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Name2" type="Label" parent="VBoxContainer" unique_id=1209040459]
+layout_mode = 2
+theme = SubResource("Theme_lquwl")
+text = "MISS‌ YOU"
+horizontal_alignment = 1
+
+[node name="Profile" type="TextureRect" parent="VBoxContainer" unique_id=259232083]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+theme = SubResource("Theme_7mycd")
+texture = ExtResource("1_ig7tw")
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="VBoxContainer" unique_id=164863842]
+layout_mode = 2
+theme = SubResource("Theme_5vw27")
+text = "Alex"
+horizontal_alignment = 1
+
+[node name="Status" type="HBoxContainer" parent="VBoxContainer" unique_id=616302605]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer/Status" unique_id=2009434765]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(6.473586e-06, 0.6674987, 1.92523e-07, 1)
+
+[node name="Label" type="Label" parent="VBoxContainer/Status" unique_id=144895304]
+layout_mode = 2
+size_flags_vertical = 8
+theme = SubResource("Theme_4c57u")
+text = "Connected to Jordan"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1638642645]
+layout_mode = 2
+alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1654632946]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=806066063]
+layout_mode = 2
+theme = SubResource("Theme_dg77c")
+text = "send a heartbeat"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1583052844]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HeartButton" type="HBoxContainer" parent="VBoxContainer" unique_id=1637512194]
+clip_contents = true
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+alignment = 1
+
+[node name="Heart" type="TextureButton" parent="VBoxContainer/HeartButton" unique_id=1601213767]
+layout_mode = 2
+theme = SubResource("Theme_kek77")
+texture_normal = ExtResource("2_0xm2m")
+
+[node name="ColorRect" type="Node2D" parent="VBoxContainer/HeartButton" unique_id=740923605]
+modulate = Color(1, 1, 1, 0.8)
+z_index = 1
+position = Vector2(547, 262)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="VBoxContainer/HeartButton/ColorRect" unique_id=1809366488]
+libraries/ = SubResource("AnimationLibrary_1bvp3")
+
+[node name="Polygon2D" type="Polygon2D" parent="VBoxContainer/HeartButton/ColorRect" unique_id=875856964]
+color = Color(0.83137256, 0.3254902, 0.49411765, 1)
+
+[node name="hint" type="Label" parent="VBoxContainer" unique_id=257037137]
+layout_mode = 2
+theme = SubResource("Theme_h2yge")
+text = "tap to send a heartbeat"
+horizontal_alignment = 1
+
+[node name="Container" type="Panel" parent="VBoxContainer" unique_id=1808622172]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+size_flags_vertical = 10
+size_flags_stretch_ratio = 0.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Container" unique_id=194044401]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 0
+offset_top = -204.0
+offset_right = 1080.0
+offset_bottom = -4.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme = SubResource("Theme_0xm2m")
+alignment = 1
+
+[node name="notif" type="Label" parent="VBoxContainer/Container/HBoxContainer2" unique_id=775961238]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 8
+theme = SubResource("Theme_1bvp3")
+text = "💗 Sent a heartbeat!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="heartcounts" type="HBoxContainer" parent="VBoxContainer/Container" unique_id=1938113302]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 1080.0
+offset_bottom = 71.0
+size_flags_horizontal = 3
+size_flags_vertical = 8
+alignment = 1
+
+[node name="counts" type="Label" parent="VBoxContainer/Container/heartcounts" unique_id=1561566175]
+layout_mode = 2
+size_flags_vertical = 8
+theme = SubResource("Theme_272bh")
+text = "💗 13 heartbeats sent today"
+horizontal_alignment = 1
